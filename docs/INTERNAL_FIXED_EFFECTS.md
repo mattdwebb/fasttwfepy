@@ -1,6 +1,6 @@
 # Internal additive fixed effects: FEABSORB-1
 
-The numerical core computes weighted projection residuals for one or any number of additive categorical fixed effects, for a vector or multiple right-hand sides. One-way FE is group demeaning. Multiway FE uses cyclic alternating weighted group demeaning. Compiling caches integer codes, counts, weight sums, stable sorted boundaries and singleton counts; Python additionally records two-way connected components and exact rank. No observation-by-FE dummy matrix is constructed in the main algorithm.
+The numerical core computes weighted projection residuals for one or more additive categorical fixed effects, for a vector or multiple right-hand sides. With one fixed effect, it demeans within groups. With several fixed effects, it cycles through weighted group demeaning. Compiling caches integer codes, counts, weight sums, stable sorted boundaries and singleton counts; Python additionally records connected components for two fixed-effect dimensions and their exact rank. No observation-by-FE dummy matrix is constructed in the main algorithm.
 
 Weights are strictly positive, finite numerical least-squares weights, normalized by a common factor. Zero/negative/nonfinite weights and zero group totals are rejected. This is the projection metric, not an inferential analytic/probability/frequency-weight convention. Estimator APIs do not acquire new user-facing weight semantics from the core.
 
@@ -10,7 +10,7 @@ Python/R user layers accept integer, nonconsecutive and string labels; Mata take
 
 Fourteen FEFIXTURE-1 designs test one/two/three dimensions, weighting, multiple columns, singletons, disconnected graphs, near-collinearity and difficult graphs against explicit dummy least squares, orthogonality, idempotence and invariance. Thirteen converge; the weak bridge deliberately fails at cap 100. The chain needs 2,252 cyclic iterations. Symmetric sweeps passed the same projection checks but did more projections without useful acceleration, so no accelerator is publicly dispatched.
 
-Unsupported: heterogeneous FE slopes, group-level-outcome individual FE, IV/GMM, Poisson, arbitrary multiway cluster inference, detailed FE coefficient reporting, full reghdfe degrees-of-freedom heuristics and every Stata factor-variable corner case. The MNW estimator supports one or two FE dimensions with exact nuisance rank; arbitrary K is supported by the projection core only.
+Unsupported: heterogeneous FE slopes, group-level-outcome individual FE, IV/GMM, Poisson, detailed FE coefficient reporting, full reghdfe degrees-of-freedom heuristics and every Stata factor-variable corner case. The MNW estimator supports one or two FE dimensions with exact nuisance rank; arbitrary K is supported by the projection core only.
 
 ## Package integration
 
